@@ -1,36 +1,20 @@
-//States - Variable that watches for changes
-//Hooks -Special functions in react that let u tap into react features for state management, eg useState, useEffect
-//Props - arguments sent to the components
-
-import { useEffect, useState } from "react"
-
-const Card = ({ title }) => {
-  const [count, setCount] = useState(0) 
-  const [hasLiked, setHasLiked] = useState(false)
-
-  useEffect(() => {
-    console.log(`${title} has been liked: ${hasLiked}`)
-  })
-
-  return (
-    <div className="card" onClick={() => setCount(count+1)}>
-      <h2>{title} <br/> {count}</h2>
-      <button onClick={() => {setHasLiked(!hasLiked)}}>
-        {hasLiked ? 'Liked' : 'Like'}
-      </button>
-    </div>
-  )
-}
+import React, { useState } from "react";
+import Search from "./components/Search";
 
 const App = () => {
+  const [searchTerm, setSearchTerm] = useState('');
 
   return (
-    <div className="card-container">
-      <h2>Functional Arrow Component</h2>
-      <Card title="Star Wars" isCool={true} rating={5}/>
-      <Card title="Deadpool"/>
-      <Card title="Lion Kind"/>
-    </div>
+    <main>
+      <div className="pattern" />
+      <div className="wrapper">
+        <header>
+          <img src="./hero.png" alt="Hero Banner"></img>
+          <h1>Find <span className="text-gradient">Movies</span> You'll Enjoy Without the. Hassle</h1>
+        </header>
+        <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
+      </div>
+    </main>
   )
 }
 
